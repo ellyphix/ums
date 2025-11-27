@@ -73,8 +73,12 @@ export default function MembersPage() {
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const { toast } = useToast();
 
-  const { data: members, isLoading } = useQuery({
+  const { data: members = [], isLoading } = useQuery({
     queryKey: ["/api/members"],
+  });
+
+  const { data: gyms = [] } = useQuery({
+    queryKey: ["/api/gyms"],
   });
 
   const form = useForm<MemberFormData>({
@@ -90,12 +94,24 @@ export default function MembersPage() {
     },
   });
 
-  const displayMembers = members || mockMembers;
-  const filteredMembers = displayMembers.filter((member: any) => {
+  const transformedMembers = members.map((member: any) => ({
+    ...member,
+    firstName: member.firstName || "",
+    lastName: member.lastName || "",
+    email: member.email || "",
+    phone: member.phone || "",
+    gym: gyms.find(g => g.id === member.gymId)?.name || "Unknown",
+    plan: member.membershipPlan || "N/A",
+    status: member.membershipStatus || "pending",
+    coachName: null,
+    joinDate: member.createdAt ? new Date(member.createdAt).toLocaleDateString() : "N/A",
+  }));
+
+  const filteredMembers = transformedMembers.filter((member: any) => {
     const matchesSearch = 
-      member.firstName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      member.lastName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      member.email.toLowerCase().includes(searchQuery.toLowerCase());
+      (member.firstName?.toLowerCase() || "").includes(searchQuery.toLowerCase()) ||
+      (member.lastName?.toLowerCase() || "").includes(searchQuery.toLowerCase()) ||
+      (member.email?.toLowerCase() || "").includes(searchQuery.toLowerCase());
     const matchesStatus = statusFilter === "all" || member.status === statusFilter;
     const matchesGym = gymFilter === "all" || member.gym === gymFilter;
     return matchesSearch && matchesStatus && matchesGym;
