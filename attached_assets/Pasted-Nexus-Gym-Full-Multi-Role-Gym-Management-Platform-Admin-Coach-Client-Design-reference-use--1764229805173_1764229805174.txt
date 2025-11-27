@@ -1,0 +1,255 @@
+Nexus Gym — Full Multi-Role Gym Management Platform (Admin, Coach, Client)
+
+Design reference (use this image for theme, spacing, and colors):
+/mnt/data/A_collection_of_four_digital_wireframe_mockups_sho.png
+
+Color palette:
+
+Primary red: #E63946
+
+Dark gray: #212121
+
+Background: #F9F9F9
+
+White: #FFFFFF
+
+Build a production-grade, responsive, multi-role gym management application called Nexus Gym using a modern full-stack framework (Next.js + TypeScript recommended).
+Include Admin, Coach, and Client portals with secure authentication.
+Use the uploaded wireframe image as the main style reference.
+
+Public / Landing
+Hero section with three large role cards: Admin, Coach, Client
+
+Each card routes to Login/Signup for its role
+
+Secondary pages: About, Plans, Classes, Blog, Contact
+
+Authentication
+Role-based authentication (Admin, Coach, Client)
+
+Email/phone login + password reset
+
+Admins can create accounts for coaches & staff
+
+Optional: OTP login
+
+Client Features
+Signup fields: name, phone, email, gender, DOB, address, gym location, membership plan
+
+Client portal:
+
+Profile
+
+Membership status
+
+Gym selection
+
+Invoices & payment history
+
+Attendance tracking
+
+Goals & progress tracker
+
+Payments:
+
+Flutterwave (M-Pesa + Card) inline checkout
+
+Webhook verification
+
+Locker access:
+
+View assigned locker
+
+Locker status
+
+Auto-generated PIN/QR for access
+
+Coach Features
+Coach signup: name, phone, email, specialties, multiple gyms
+
+Coach portal:
+
+Assigned clients
+
+Progress summaries
+
+Attendance marking
+
+Session notes
+
+Coaches can request or assign lockers (admin approval)
+
+Admin Features (Full Admin Console) Gyms
+Add/edit gyms
+
+Manage gym staff
+
+Members
+
+Full CRUD
+
+Filters: by plan, gym, status
+
+CSV import/export
+
+Assign coaches
+
+Assign lockers
+
+Coaches
+
+View/manage coaches
+
+Assign to gyms & clients
+
+Lockers
+
+Create lockers
+
+Set status
+
+Assign/release
+
+Generate PIN/QR codes
+
+Messaging
+
+Mass SMS, WhatsApp, Email
+
+Integrate Twilio + SendGrid
+
+Send to segments:
+
+All members
+
+Expiring soon
+
+By gym
+
+By coach
+
+Payments
+
+Full transaction list
+
+Manual payment entry
+
+Refund workflows
+
+Generate PDF invoices
+
+Analytics
+
+Revenue charts
+
+Attendance heatmaps
+
+Active vs expired
+
+Churn
+
+Capacity usage
+
+Audit logs
+
+Log admin & coach actions (timestamped)
+
+Roles & Permissions
+
+RBAC: Admin, Manager, Staff, Coach, Client
+
+System Settings
+
+Branding
+
+API keys (Flutterwave, Twilio, SendGrid)
+
+Webhook URLs
+
+Technical Requirements
+Frontend: Next.js + React + TypeScript + Tailwind CSS
+
+Backend/DB: Supabase (Postgres + Auth + Storage) OR Node.js + Express + Postgres
+
+Payments: Flutterwave sandbox & live, webhook route
+
+Messaging: Twilio (SMS/WhatsApp), SendGrid (Email)
+
+Storage: Supabase Storage or Cloudinary
+
+PDFs: Puppeteer or jsPDF
+
+Charts: Chart.js or Recharts
+
+Realtime: Supabase Realtime or WebSockets
+
+Testing: Jest + Cypress
+
+CI/CD: GitHub Actions, deploy to Vercel/Render/Hostinger
+
+Docs: Full README with environment variables & setup steps
+
+Data Model (Generate ERD)
+Tables required:
+
+gyms
+
+users (role, gym_id, metadata)
+
+members
+
+coaches
+
+lockers
+
+classes
+
+attendance
+
+payments
+
+invoices
+
+messages
+
+audit_logs
+
+Seed data:
+
+2 gyms
+
+1 admin
+
+2 coaches
+
+5 members
+
+5 sample payments
+
+Deliverables
+Full source code repository
+
+Working portals (Admin, Coach, Client)
+
+Functional dashboards & data tables
+
+API endpoints + Swagger/OpenAPI or Postman collection
+
+DB migrations + seed script
+
+PDF invoice generator
+
+Complete README
+
+Optional preview deployment
+
+UX Requirements
+Follow provided wireframe for spacing, colors, design language
+
+Fully responsive (desktop/tablet/mobile)
+
+Smooth role-based navigation
+
+Clean and modern dashboard UI
+
+⚡ Build the entire Nexus Gym application with production-level architecture, clean code, and best practices end-to-end.
