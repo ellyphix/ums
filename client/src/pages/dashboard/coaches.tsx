@@ -53,8 +53,12 @@ export default function CoachesPage() {
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const { toast } = useToast();
 
-  const { data: coaches, isLoading } = useQuery({
+  const { data: coaches = [], isLoading } = useQuery({
     queryKey: ["/api/coaches"],
+  });
+
+  const { data: users = [] } = useQuery({
+    queryKey: ["/api/users"],
   });
 
   const form = useForm<CoachFormData>({
@@ -69,13 +73,29 @@ export default function CoachesPage() {
     },
   });
 
-  const displayCoaches = coaches || mockCoaches;
-  const filteredCoaches = displayCoaches.filter((coach: any) =>
-    coach.firstName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    coach.lastName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    coach.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    coach.specialties.some((s: string) => s.toLowerCase().includes(searchQuery.toLowerCase()))
-  );
+  const transformedCoaches = coaches.map((coach: any) => {
+    const user = users.find(u => u.id === coach.userId);
+    return {
+      ...coach,
+      firstName: user?.firstName || "",
+      lastName: user?.lastName || "",
+      email: user?.email || "",
+      phone: user?.phone || "",
+      specialties: Array.isArray(coach.specialties) ? coach.specialties : [],
+      gyms: ["Nexus Fitness Hub"],
+      clientCount: 5,
+    };
+  });
+
+  const filteredCoaches = transformedCoaches.filter((coach: any) => {
+    const searchLower = searchQuery.toLowerCase();
+    return (
+      (coach.firstName?.toLowerCase() || "").includes(searchLower) ||
+      (coach.lastName?.toLowerCase() || "").includes(searchLower) ||
+      (coach.email?.toLowerCase() || "").includes(searchLower) ||
+      (coach.specialties?.some((s: string) => s.toLowerCase().includes(searchLower)) || false)
+    );
+  });
 
   const onSubmit = async (data: CoachFormData) => {
     try {
@@ -228,7 +248,7 @@ export default function CoachesPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Total Coaches</p>
-                <p className="text-2xl font-bold">{displayCoaches.length}</p>
+                <p className="text-2xl font-bold">{transformedCoaches.length}</p>
               </div>
               <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
                 <ClipboardList className="h-5 w-5 text-primary" />
@@ -242,7 +262,7 @@ export default function CoachesPage() {
               <div>
                 <p className="text-sm text-muted-foreground">Active</p>
                 <p className="text-2xl font-bold text-success">
-                  {displayCoaches.filter((c: any) => c.isActive).length}
+                  {transformedCoaches.filter((c: any) => c.isActive).length}
                 </p>
               </div>
               <div className="h-10 w-10 rounded-lg bg-success/10 flex items-center justify-center">
@@ -257,7 +277,7 @@ export default function CoachesPage() {
               <div>
                 <p className="text-sm text-muted-foreground">Total Clients</p>
                 <p className="text-2xl font-bold">
-                  {displayCoaches.reduce((sum: number, c: any) => sum + c.clientCount, 0)}
+                  {transformedCoaches.reduce((sum: number, c: any) => sum + c.clientCount, 0)}
                 </p>
               </div>
               <div className="h-10 w-10 rounded-lg bg-info/10 flex items-center justify-center">
@@ -272,7 +292,7 @@ export default function CoachesPage() {
               <div>
                 <p className="text-sm text-muted-foreground">Avg Clients</p>
                 <p className="text-2xl font-bold">
-                  {Math.round(displayCoaches.reduce((sum: number, c: any) => sum + c.clientCount, 0) / displayCoaches.length)}
+                  {transformedCoaches.length > 0 ? Math.round(transformedCoaches.reduce((sum: number, c: any) => sum + c.clientCount, 0) / transformedCoaches.length) : 0}
                 </p>
               </div>
               <div className="h-10 w-10 rounded-lg bg-warning/10 flex items-center justify-center">

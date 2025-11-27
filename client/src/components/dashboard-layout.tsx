@@ -243,6 +243,16 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                 <Bell className="h-5 w-5" />
               </Button>
               <ThemeToggle />
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={handleLogout}
+                data-testid="button-logout-header"
+                className="ml-2"
+              >
+                <LogOut className="mr-2 h-4 w-4" />
+                Logout
+              </Button>
             </div>
           </header>
 
